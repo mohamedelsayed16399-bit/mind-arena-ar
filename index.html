@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#0f1420"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ساحة العقل"><meta name="description" content="لعبة استراتيجية عربية: حرب وإدارة ضد خصم ذكاء اصطناعي بيتعلم أسلوبك وبيتغير كل مباراة"><title>ساحة العقل | لعبة استراتيجية بخصم بيتعلم</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="manifest" href="manifest.json"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#0f1420"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ساحة العقل"><meta name="description" content="لعبة استراتيجية عربية: حرب وإدارة ضد خصم ذكاء اصطناعي بيتعلم أسلوبك وبيتغير كل مباراة"><title>ساحة العقل | لعبة استراتيجية بخصم بيتعلم</title>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:#12161d;color:#eee;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;overflow:hidden}
 #menu,#game,#over{position:fixed;inset:0;display:flex;flex-direction:column}#game{display:none}
 @media(max-width:380px){#top{font-size:12px;gap:2px;flex-wrap:wrap}#top button{padding:4px 7px;font-size:14px;min-width:0}#ctl button{padding:8px 6px;font-size:13px}#log{font-size:12px}}#over{display:none;background:#000c;align-items:center;justify-content:center;z-index:9}
@@ -350,9 +351,9 @@ let ghosts=[],prevU={};
 function trackDeaths(){if(!S)return;const cur={};for(const z of S.units)cur[z.id]={x:z.x,y:z.y,o:z.o,t:z.t};for(const id in prevU)if(!cur[id]&&prevU[id].gs==S.uid0){const p=prevU[id];ghosts.push({x:p.x,y:p.y,o:p.o,t:p.t,a:0})}for(const id in cur)cur[id].gs=S.uid0;prevU=cur}
 function strengthBar(){let a=0,b=0;for(const z of S.units){const v=z.hp*(T[z.t].atk+1);if(z.o==0)a+=v;else b+=v}const hq=S.hq?[S.hq[0].hp||0,S.hq[1].hp||0]:[0,0];const p=a+b>0?Math.round(a/(a+b)*100):50;let e=document.getElementById('sbar');if(!e){e=document.createElement('div');e.id='sbar';e.style.cssText='height:8px;margin:2px 8px;border-radius:6px;background:#f55;overflow:hidden;direction:ltr';e.innerHTML='<div style="height:100%;background:#5af;transition:width .4s"></div>';const w=$('wrap');w.parentNode.insertBefore(e,w)}e.title='قوة جيشك '+p+'% مقابل '+(100-p)+'%';e.firstChild.style.width=p+'%'}
 function ui(){if(!S)return;try{strengthBar();trackDeaths()}catch(e){}if(S.mode=='arena')$('objl').textContent='ساحة البقاء | الموجة '+S.wave+' | الأعداء: '+S.units.filter(z=>z.o==1).length;const p=0;$('gold').textContent=S.gold[0];$('turn').textContent=S.turn+'/'+TURNLIMIT;$('inc').textContent='+'+incomeOf(S,0);$('egold').textContent=S.gold[1];
- $('rec').innerHTML=RECR.map(t=>'<button class="rb'+(mode==t?' on':'')+'" data-t="'+t+'"'+(S.gold[0]<costOf(S,0,t)||S.cur!=0||busy||(t=='hero'&&S.units.some(z=>z.o==0&&z.t=='hero'))?' disabled':'')+'><img src="'+icon(t,'#1d5fa8')+'" width=26 height=26>'+T[t].n+'<small>'+costOf(S,0,t)+'</small></button>').join('')+
- '<button class="rb up" data-u="eco"'+(S.eco[0]>=4||S.gold[0]<ecoCost(S.eco[0])||busy?' disabled':'')+'><img src="'+icon('eco','')+'" width=26 height=26>اقتصاد '+S.eco[0]+'<small>'+(S.eco[0]>=4?'أقصى':ecoCost(S.eco[0]))+'</small></button>'+
- '<button class="rb up" data-u="tech"'+(S.tech[0]>=3||S.gold[0]<techCost(S.tech[0])||busy?' disabled':'')+'><img src="'+icon('tech','#6a4a99')+'" width=26 height=26>تسليح '+S.tech[0]+'<small>'+(S.tech[0]>=3?'أقصى':techCost(S.tech[0]))+'</small></button>';
+ $('rec').innerHTML=RECR.map(t=>'<button class="rb'+(mode==t?' on':'')+'" data-t="'+t+'"'+(S.gold[0]<costOf(S,0,t)||S.cur!=0||busy||(t=='hero'&&S.units.some(z=>z.o==0&&z.t=='hero'))?' disabled':'')+'><img src="'+icon(t,'#1d5fa8')+'" width=26 height=26 alt="">'+T[t].n+'<small>'+costOf(S,0,t)+'</small></button>').join('')+
+ '<button class="rb up" data-u="eco"'+(S.eco[0]>=4||S.gold[0]<ecoCost(S.eco[0])||busy?' disabled':'')+'><img src="'+icon('eco','')+'" width=26 height=26 alt="">اقتصاد '+S.eco[0]+'<small>'+(S.eco[0]>=4?'أقصى':ecoCost(S.eco[0]))+'</small></button>'+
+ '<button class="rb up" data-u="tech"'+(S.tech[0]>=3||S.gold[0]<techCost(S.tech[0])||busy?' disabled':'')+'><img src="'+icon('tech','#6a4a99')+'" width=26 height=26 alt="">تسليح '+S.tech[0]+'<small>'+(S.tech[0]>=3?'أقصى':techCost(S.tech[0]))+'</small></button>';
  document.querySelectorAll('#rec button').forEach(b=>b.onclick=()=>{if(busy||S.cur!=0)return;if(b.dataset.t){mode=mode==b.dataset.t?null:b.dataset.t;sel=null;if(mode)log('اختار مكان جنب القلعة لتجنيد '+T[mode].n)}else{if(doUpgrade(S,0,b.dataset.u))log('تم التطوير');}ui()});
  $('endb').disabled=busy||S.cur!=0;
  const sh=predShares(S,AI);const top=TYPES.slice().sort((a,b)=>sh[b]-sh[a])[0];$('ai').textContent='AI | '+AI.pers.name+' | الخصم شايفك بتعتمد على: '+T[top].n+' ('+Math.round(sh[top]*100)+'%)';
@@ -571,4 +572,27 @@ $('resetb').onclick=()=>{if(confirm('تمسح كل اللي الخصم اتعل�
 $('menub').onclick=()=>{if(confirm('ترجع للقايمة؟ المباراة دي هتتلغي.')){S=null;$('game').style.display='none';$('menu').style.display='flex';renderMenu()}};
 renderMenu();draw();
 window.__t={get S(){return S},tap,startGame,playerEnd};
-</script></body></html>
+</script><!-- muse-fix: localStorage export/import -->
+<div style="margin:12px;text-align:center">
+ <button onclick="museExportLS()">تصدير البيانات</button>
+ <label style="cursor:pointer">استيراد <input type="file" accept=".json" style="display:none" onchange="museImportLS(this)"></label>
+</div>
+<script>
+function museExportLS(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}var b=new Blob([JSON.stringify(d)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup.json';a.click();}
+function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);Object.keys(d).forEach(function(k){localStorage.setItem(k,d[k]);});location.reload();}catch(e){alert('ملف غير صالح');}};r.readAsText(f);}
+</script>
+<script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(function(){}); }
+</script>
+<!-- زر تثبيت التطبيق (PWA) -->
+<button id="pwa-install-btn" hidden>تثبيت التطبيق</button>
+<div id="pwa-install-help" hidden>
+  <p><strong>تثبيت يدوي:</strong></p>
+  <ul>
+    <li>أندرويد (Chrome): قائمة ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+    <li>آيفون (Safari): زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</li>
+    <li>كمبيوتر (Chrome/Edge): أيقونة التثبيت في شريط العنوان ← «تثبيت».</li>
+  </ul>
+</div>
+<script src="./install.js" defer></script>
+</body></html>
