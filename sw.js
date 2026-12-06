@@ -1,6 +1,6 @@
 // مسودة service worker محلية — دورة تطوير ثانية في حلقة 2026-11-30_0429 (مشتقة من قائمة ملفات المصدر الحقيقي، لم تُختبر بالتشغيل)
 // المشروع: mind-arena-ar | الكاش: mind-arena-ar-v3 | CORE من لقطة المصدر الحقيقي (sources/mind-arena-ar/) فقط
-const CACHE = 'mind-arena-ar-v4';
+const CACHE = 'mind-arena-ar-v5';
 const CORE = ['./', './index.html'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
